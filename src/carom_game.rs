@@ -224,6 +224,24 @@ impl CaromGame {
 }
 
 impl Game for CaromGame {
+    /// The staged shot this game reads for itself.
+    ///
+    /// Declared because spec 0109 stops a run before the window on an option
+    /// nothing declares. This one had been stopping since 2026-11-19 and
+    /// nothing said so: `./refresh-screenshots` threw the status away and
+    /// reported the picture as the one it already was.
+    fn options(&self) -> blitzkit::Options {
+        blitzkit::Options {
+            says: "",
+            each: &[blitzkit::Asked {
+                name: "--screenshot",
+                also: "",
+                takes: "",
+                says: "stage the shot this game's readme uses, and stop",
+            }],
+        }
+    }
+
     fn initialize(
         &mut self,
         _geometry: &mut Geometry,
