@@ -304,7 +304,7 @@ impl Game for CaromGame {
     fn draw(&mut self, scene: &mut Scene, camera: &mut Camera) {
         // the camera first, so the ray the aim is taken from is this frame's
         camera.position = EYE;
-        camera.target = Vec3::ZERO;
+        camera.look_at(Vec3::ZERO);
 
         if let Some(cursor) = self.pointing {
             if let Some(at) = on_the_table(camera, cursor) {
