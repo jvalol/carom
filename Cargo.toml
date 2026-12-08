@@ -7,5 +7,5 @@ rust-version = "1.90"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-blitzkit = "0.17"
+blitzkit = "0.18"
 glam = "0.33"
