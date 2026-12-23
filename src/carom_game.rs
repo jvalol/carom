@@ -474,7 +474,7 @@ mod tests {
             let mut game = CaromGame::new(true);
             let mut geometry = Geometry::new();
             let mut text = TextRenderer::new();
-            let sound = SoundSystem::new();
+            let sound = SoundSystem::silent();
             let mut scene = Scene::new();
             let mut camera = Camera::new();
 
@@ -601,7 +601,7 @@ mod tests {
         let softest = game.power;
 
         let mut text = TextRenderer::new();
-        let sound = SoundSystem::new();
+        let sound = SoundSystem::silent();
         let mut geometry = Geometry::new();
         for _ in 0..30 {
             game.update(1.0 / 60.0, &mut geometry, &mut text, &sound);
@@ -632,7 +632,7 @@ mod tests {
         // it did, by a line a frame, until the text buffer outgrew the device
         let mut game = CaromGame::new(false);
         let mut text = TextRenderer::new();
-        let sound = SoundSystem::new();
+        let sound = SoundSystem::silent();
         let mut geometry = Geometry::new();
 
         game.update(1.0 / 60.0, &mut geometry, &mut text, &sound);
